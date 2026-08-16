@@ -1,0 +1,92 @@
+name: CI-CD Fraud MLOps Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Nightly drift check + conditional retrain, simulating production monitoring
+    - cron: "0 2 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate reference dataset
+        run: python src/generate_data.py --mode reference --out data/reference.csv --rows 8000
+
+      - name: Train baseline model (for tests to load)
+        run: python src/train.py --data data/reference.csv
+
+      - name: Run unit tests
+        run: pytest tests/ -v
+
+  drift-check-and-retrain:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate reference + simulated new production batch
+        run: |
+          python src/generate_data.py --mode reference --out data/reference.csv --rows 8000
+          python src/generate_data.py --mode production --out data/production_latest.csv --rows 3000 --drift 0.4
+
+      - name: Run drift-gated retrain pipeline
+        run: python src/retrain_pipeline.py --current data/production_latest.csv
+
+      - name: Upload drift report artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-report
+          path: reports/
+
+  build-and-push-image:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate data + train model for image
+        run: |
+          python src/generate_data.py --mode reference --out data/reference.csv --rows 8000
+          python src/train.py --data data/reference.csv
+
+      - name: Build Docker image
+        run: docker build -t fraud-detector-api:${{ github.sha }} .
+
+      # To actually push, add docker/login-action + docker/build-push-action
+      # with your registry credentials stored as GitHub secrets.

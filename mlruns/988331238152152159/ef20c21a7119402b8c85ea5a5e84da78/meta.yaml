@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/sarvadnhfhhhhya/Downloads/fraud-mlops-pipeline/fraud-mlops-pipeline/mlruns/988331238152152159/ef20c21a7119402b8c85ea5a5e84da78/artifacts
+end_time: 1786816479251
+entry_point_name: ''
+experiment_id: '988331238152152159'
+lifecycle_stage: active
+run_id: ef20c21a7119402b8c85ea5a5e84da78
+run_name: skillful-gnu-32
+run_uuid: ef20c21a7119402b8c85ea5a5e84da78
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1786816466757
+status: 3
+tags: []
+user_id: sarvadnhfhhhhya

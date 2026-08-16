@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1786816479123
+current_stage: Production
+description: null
+last_updated_timestamp: 1786816479196
+name: fraud-detector
+run_id: ef20c21a7119402b8c85ea5a5e84da78
+run_link: null
+source: file:///C:/Users/sarvadnhfhhhhya/Downloads/fraud-mlops-pipeline/fraud-mlops-pipeline/mlruns/988331238152152159/ef20c21a7119402b8c85ea5a5e84da78/artifacts/model
+status: READY
+status_message: null
+storage_location: file:///C:/Users/sarvadnhfhhhhya/Downloads/fraud-mlops-pipeline/fraud-mlops-pipeline/mlruns/988331238152152159/ef20c21a7119402b8c85ea5a5e84da78/artifacts/model
+user_id: null
+version: 1

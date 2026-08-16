@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/sarvadnhfhhhhya/Downloads/fraud-mlops-pipeline/fraud-mlops-pipeline/mlruns/988331238152152159/fb170146067744caa3f7b09fcad1a999/artifacts
+end_time: 1786817745603
+entry_point_name: ''
+experiment_id: '988331238152152159'
+lifecycle_stage: active
+run_id: fb170146067744caa3f7b09fcad1a999
+run_name: rebellious-panda-680
+run_uuid: fb170146067744caa3f7b09fcad1a999
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1786817730260
+status: 3
+tags: []
+user_id: sarvadnhfhhhhya
